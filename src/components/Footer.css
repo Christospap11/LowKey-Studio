@@ -1,0 +1,311 @@
+.footer {
+    background: rgba(0, 0, 0, 0.7);
+    border-top: 1px solid rgba(0, 240, 255, 0.08);
+    position: relative;
+}
+
+.footer-top {
+    position: relative;
+    padding: 72px 0 56px;
+    overflow: hidden;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 64px;
+    align-items: start;
+}
+
+/* ---- Brand Column ---- */
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+    max-width: 300px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 8px;
+}
+
+.footer-social {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    background: rgba(0, 240, 255, 0.03);
+    border: 1px solid rgba(0, 240, 255, 0.1);
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.footer-social:hover {
+    color: #00F0FF;
+    border-color: rgba(0, 240, 255, 0.4);
+    background: rgba(0, 240, 255, 0.06);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+}
+
+/* Info block */
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.footer-info-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(0, 240, 255, 0.4);
+}
+
+.footer-info-item span,
+.footer-info-item a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-info-item a:hover {
+    color: #00F0FF;
+}
+
+/* ---- Contact Form Column ---- */
+.footer-contact-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-contact-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+    padding-bottom: 12px;
+}
+
+.footer-col-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.footer-col-title::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 1px;
+    background: rgba(0, 240, 255, 0.3);
+}
+
+.footer-contact-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: rgba(0, 240, 255, 0.35);
+    letter-spacing: 0.08em;
+}
+
+/* Contact Form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.contact-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-form-group label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.contact-form-group input,
+.contact-form-group textarea {
+    background: rgba(0, 240, 255, 0.03);
+    border: 1px solid rgba(0, 240, 255, 0.1);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    outline: none;
+    width: 100%;
+    border-radius: 0;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    appearance: none;
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+    border-color: rgba(0, 240, 255, 0.4);
+    border-bottom-color: #00F0FF;
+    box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.08);
+    background: rgba(0, 240, 255, 0.04);
+}
+
+.contact-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+.contact-error {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: #FF003C;
+    text-shadow: 0 0 6px rgba(255, 0, 60, 0.3);
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 0, 60, 0.25);
+    background: rgba(255, 0, 60, 0.04);
+}
+
+.contact-submit {
+    align-self: flex-start;
+    padding: 12px 28px;
+    font-size: 0.72rem;
+}
+
+.contact-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Success state */
+.contact-form-success {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 0;
+    animation: floatUp 0.4s ease both;
+}
+
+.contact-success-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    color: #00F0FF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-prompt {
+    color: #FF003C;
+    font-weight: 700;
+}
+
+.contact-reset-btn {
+    margin-top: 12px;
+    background: none;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    color: rgba(0, 240, 255, 0.5);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.contact-reset-btn:hover {
+    border-color: rgba(0, 240, 255, 0.4);
+    color: #00F0FF;
+}
+
+/* ---- Bottom bar ---- */
+.footer-bottom {
+    border-top: 1px solid rgba(0, 240, 255, 0.06);
+    padding: 18px 0;
+}
+
+.footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.footer-powered {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.footer-powered-accent {
+    color: #00F0FF;
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(0, 240, 255, 0.4);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom-inner {
+        justify-content: center;
+    }
+}

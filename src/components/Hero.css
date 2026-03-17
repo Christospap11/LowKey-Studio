@@ -1,0 +1,349 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ---- Background layers ---- */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+/* Perspective grid floor */
+.hero-grid-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 55%;
+    background:
+        linear-gradient(to bottom, transparent 0%, rgba(0, 240, 255, 0.03) 100%),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent calc(10% - 1px),
+            rgba(0, 240, 255, 0.08) calc(10% - 1px),
+            rgba(0, 240, 255, 0.08) 10%
+        ),
+        repeating-linear-gradient(
+            180deg,
+            transparent,
+            transparent calc(14% - 1px),
+            rgba(0, 240, 255, 0.06) calc(14% - 1px),
+            rgba(0, 240, 255, 0.06) 14%
+        );
+    transform: perspective(400px) rotateX(40deg);
+    transform-origin: bottom center;
+    pointer-events: none;
+}
+
+.hero-glow-cyan {
+    position: absolute;
+    top: -60px;
+    right: -80px;
+    width: 600px;
+    height: 500px;
+    background: radial-gradient(ellipse, rgba(0, 240, 255, 0.08) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+.hero-glow-pink {
+    position: absolute;
+    bottom: 80px;
+    left: -80px;
+    width: 500px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(255, 0, 60, 0.07) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* Horizontal scanline */
+.hero-scanline-h {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.5) 50%, transparent 100%);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    pointer-events: none;
+}
+
+/* ---- Content ---- */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 110px;
+    padding-bottom: 60px;
+    pointer-events: none;
+}
+
+.hero-badge,
+.hero-title,
+.hero-subtitle,
+.hero-actions,
+.hero-stats {
+    pointer-events: auto;
+}
+
+/* ---- Badge ---- */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 240, 255, 0.05);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    padding: 6px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0, 240, 255, 0.8);
+    margin-bottom: 28px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    background: #00FF41;
+    transform: rotate(45deg);
+    box-shadow: 0 0 6px #00FF41, 0 0 12px rgba(0, 255, 65, 0.5);
+    animation: neonPulseGreen 2s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+@keyframes neonPulseGreen {
+    0%, 100% { box-shadow: 0 0 4px #00FF41, 0 0 8px rgba(0, 255, 65, 0.4); }
+    50% { box-shadow: 0 0 8px #00FF41, 0 0 20px rgba(0, 255, 65, 0.7); }
+}
+
+/* ---- Title ---- */
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 6.5vw, 5.2rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+}
+
+/* Glitch effect container */
+.hero-title-glitch {
+    position: relative;
+    display: inline-block;
+}
+
+.hero-title-glitch::before,
+.hero-title-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--text-primary);
+}
+
+.hero-title-glitch::before {
+    color: #00F0FF;
+    animation: glitch 6s 1s infinite;
+    opacity: 0.7;
+}
+
+.hero-title-glitch::after {
+    color: #FF003C;
+    animation: glitch2 6s 1.2s infinite;
+    opacity: 0.7;
+}
+
+@keyframes glitch {
+    0%, 94%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+    95% { clip-path: inset(15% 0 65% 0); transform: translate(-4px, 2px); }
+    96% { clip-path: inset(55% 0 25% 0); transform: translate(3px, -1px); }
+    97% { clip-path: inset(75% 0 5% 0); transform: translate(-2px, 1px); }
+    98% { clip-path: inset(35% 0 45% 0); transform: translate(4px, -2px); }
+    99% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+}
+
+@keyframes glitch2 {
+    0%, 94%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+    95% { clip-path: inset(8% 0 75% 0); transform: translate(4px, -2px); }
+    96% { clip-path: inset(45% 0 35% 0); transform: translate(-3px, 1px); }
+    97% { clip-path: inset(82% 0 3% 0); transform: translate(2px, -1px); }
+    98% { clip-path: inset(25% 0 55% 0); transform: translate(-4px, 2px); }
+    99% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+}
+
+.hero-title-accent {
+    color: #00F0FF;
+    text-shadow: 0 0 10px #00F0FF, 0 0 25px rgba(0, 240, 255, 0.5), 0 0 50px rgba(0, 240, 255, 0.25);
+    animation: neonPulseText 3s ease-in-out infinite;
+}
+
+@keyframes neonPulseText {
+    0%, 100% { text-shadow: 0 0 8px #00F0FF, 0 0 20px rgba(0, 240, 255, 0.4); }
+    50% { text-shadow: 0 0 14px #00F0FF, 0 0 30px rgba(0, 240, 255, 0.6), 0 0 60px rgba(0, 240, 255, 0.3); }
+}
+
+/* ---- Subtitle ---- */
+.hero-subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.82rem, 1.5vw, 0.95rem);
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.85;
+    margin-bottom: 44px;
+}
+
+/* ---- Actions ---- */
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+}
+
+.hero-actions .btn-primary {
+    padding: 15px 40px;
+    font-size: 0.8rem;
+}
+
+/* ---- Stats ---- */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    padding-top: 28px;
+    border-top: 1px solid rgba(0, 240, 255, 0.1);
+    width: fit-content;
+}
+
+.hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 36px 0 0;
+    position: relative;
+}
+
+.hero-stat:first-child {
+    padding-left: 0;
+}
+
+.hero-stat-divider {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 32px;
+    background: rgba(0, 240, 255, 0.2);
+}
+
+.hero-stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #00F0FF;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.hero-stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ---- Scroll indicator ---- */
+.hero-scroll {
+    position: absolute;
+    bottom: 28px;
+    right: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(0, 240, 255, 0.4);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+.hero-scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, transparent, #00F0FF);
+    box-shadow: 0 0 6px rgba(0, 240, 255, 0.5);
+    animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ---- Data stream decoration ---- */
+.hero-data-stream {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.12;
+}
+
+.hero-data-char {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: #00F0FF;
+    animation: dataFade 3s ease-in-out infinite;
+}
+
+@keyframes dataFade {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .hero-title {
+        letter-spacing: 0.02em;
+    }
+
+    .hero-stats {
+        gap: 0;
+    }
+
+    .hero-stat {
+        padding: 0 24px 0 0;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+    .hero-data-stream {
+        display: none;
+    }
+}
