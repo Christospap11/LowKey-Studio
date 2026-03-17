@@ -57,6 +57,13 @@
     box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
 }
 
+.footer-social:first-child:hover {
+    color: #E040FB;
+    border-color: rgba(224, 64, 251, 0.4);
+    background: rgba(224, 64, 251, 0.06);
+    box-shadow: 0 0 10px rgba(224, 64, 251, 0.2);
+}
+
 /* Info block */
 .footer-info {
     display: flex;

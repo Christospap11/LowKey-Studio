@@ -325,6 +325,42 @@
     50% { opacity: 1; }
 }
 
+/* ---- Floating Instagram sidebar ---- */
+.hero-ig-sidebar {
+    position: absolute;
+    left: 28px;
+    bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(224, 64, 251, 0.6);
+    text-decoration: none;
+    z-index: 2;
+    transition: color 0.2s;
+}
+
+.hero-ig-sidebar:hover {
+    color: #E040FB;
+    filter: drop-shadow(0 0 8px rgba(224, 64, 251, 0.6));
+}
+
+.hero-ig-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+.hero-ig-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, rgba(224, 64, 251, 0.5));
+}
+
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
     .hero-title {
@@ -344,6 +380,10 @@
     }
 
     .hero-data-stream {
+        display: none;
+    }
+
+    .hero-ig-sidebar {
         display: none;
     }
 }
